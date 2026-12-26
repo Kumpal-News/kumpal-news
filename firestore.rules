@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    match /blogs/{id} {
+      allow read: if true;
+      allow create: if isAdmin() || (signedIn() && request.resource.data.userId == request.auth.uid
+        && !request.resource.data.keys().hasAny(['top', 'pick', 'pickedAt', 'views']));
+      allow update: if isAdmin()
+        || (signedIn() && resource.data.userId == request.auth.uid && !changed().hasAny(['top', 'pick', 'pickedAt', 'views', 'userId']))
+        || (changed().hasOnly(['views']) && request.resource.data.views == resource.data.get('views', 0) + 1);
+      allow delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+    }
+    match /drafts/{id} { allow read, write: if isAdmin(); }
+    match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /authors/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /subscribers/{email} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'date']) && request.resource.data.email == email;
+      allow read, delete: if isAdmin();
+    }
+    match /admins/{uid} { allow get: if signedIn() && request.auth.uid == uid; }
+  }
+}

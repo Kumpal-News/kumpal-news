@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>कुंपळ न्यूज</title><link rel="icon" href="kumple-news.png"><script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script></head>
+<body class="bg-gray-100 font-sans">
+<header class="bg-indigo-700 text-white py-4 text-center text-2xl font-bold"><a href="index.html">कुंपळ न्यूज</a> · <span id="heading"></span></header>
+<div class="max-w-5xl mx-auto px-4 mt-6"><input id="searchBox" type="search" placeholder="Search news..." class="w-full px-4 py-3 border rounded-lg"></div>
+<main class="max-w-5xl mx-auto p-4"><div id="post-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">Loading...</div></main>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="common.js"></script>
+<script>
+const category = new URLSearchParams(location.search).get("c");
+document.getElementById("heading").textContent = category || "All Articles";
+const list = document.getElementById("post-list"), box = document.getElementById("searchBox");
+let posts = [];
+function render() {
+  const q = box.value.toLowerCase().trim();
+  const found = posts.filter(([, b]) => [b.title, b.content, ...(b.tags || [])].join(" ").toLowerCase().includes(q));
+  list.innerHTML = found.map(([id, b]) => card(id, b)).join("") || "<p>No articles found</p>";
+}
+const blogs = db.collection("blogs");
+(category ? blogs.where("categories", "array-contains", category) : blogs.orderBy("date", "desc")).get()
+  .then(s => {
+    posts = s.docs.map(d => [d.id, d.data()]).sort((a, b) => (b[1].date?.seconds || 0) - (a[1].date?.seconds || 0));
+    render();
+  })
+  .catch(e => { console.error(e); list.textContent = "Failed to load posts."; });
+box.addEventListener("input", render);
+</script></body></html>

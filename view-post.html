@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Post</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<style>
+img, iframe, video { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  header, header > div { flex-wrap: wrap; gap: .75rem; }
+  header nav, header nav ul { display: flex; flex-wrap: wrap; gap: .75rem; }
+  header nav a, header nav li { margin: 0 !important; }
+  h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+  input, select, textarea { font-size: 16px !important; }
+}
+</style>
+</head>
+
+<body class="bg-gray-100 font-sans">
+  <header class="bg-indigo-700 text-white py-5 text-center text-2xl font-bold">📖 Full Blog Post</header>
+
+  <main class="max-w-4xl mx-auto p-6" id="post-content">
+    <p class="text-gray-500">Loading...</p>
+  </main>
+
+  <script src="firebase-config.js"></script>
+<script src="common.js"></script>
+  <script>
+
+    
+    
+
+    const postContainer = document.getElementById("post-content");
+    const queryParams = new URLSearchParams(window.location.search);
+    const postId = queryParams.get("id");
+
+    if (!postId) {
+      postContainer.innerHTML = "<p class='text-red-500'>❌ No blog post ID found in URL.</p>";
+    } else {
+      db.collection("blogs").doc(postId).get().then(doc => {
+        if (!doc.exists) {
+          postContainer.innerHTML = "<p class='text-red-500'>❌ Blog post not found.</p>";
+          return;
+        }
+
+        const blog = doc.data();
+        try {
+          if (!sessionStorage.getItem("seen-" + postId)) {
+            db.collection("blogs").doc(postId).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(console.warn);
+            sessionStorage.setItem("seen-" + postId, "1");
+          }
+        } catch {}
+        const videoId = youtubeId(blog.youtube);
+        const media = videoId
+          ? `<iframe src="https://www.youtube.com/embed/${videoId}" allowfullscreen class="rounded-lg w-full aspect-video mb-6"></iframe>`
+          : `<img src="${esc(safeImage(blog.imageUrl))}" alt="" class="w-full rounded-lg mb-6">`;
+        const chips = list => (list || []).map(t => `<span class="bg-blue-100 text-blue-800 text-sm px-2 py-1 rounded-full mr-2">${esc(t)}</span>`).join("");
+        postContainer.innerHTML = `<h1 class="text-3xl font-bold mb-2">${esc(blog.title)}</h1>
+          <p class="text-sm text-gray-500 mb-4">By ${esc(blog.author || "Unknown")} • ${fmtDate(blog.date)}</p>
+          ${media}
+          <div class="text-gray-800 text-lg mb-6 whitespace-pre-line">${esc(blog.content)}</div>
+          <div class="mb-3">${chips(blog.categories)}</div><div>${chips(blog.tags)}</div>`;
+      }).catch(err => {
+        console.error(err);
+        postContainer.innerHTML = "<p class='text-red-500'>⚠️ Failed to load post.</p>";
+      });
+    }
+  </script>
+</body>
+
+</html>

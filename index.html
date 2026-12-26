@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Insightful articles on technology, lifestyle, and personal development">
+    <meta name="keywords" content="blog, articles, insights, technology, lifestyle">
+    <meta name="author" content="Your Name">
+    <title>कुंपळ न्यूज</title>
+    <link rel="icon" href="kumple-news.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+
+    <!--instagram icon link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Merriweather', serif;
+        }
+
+        .blog-content {
+            max-width: 70ch;
+            margin: 0 auto;
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .card-transition {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-transition:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Schema markup for SEO */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+    <!-- Structured data for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Mindful Insights",
+      "description": "Insightful articles on technology, lifestyle, and personal development",
+      "url": "https://www.mindfulinsights.com",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Mindful Insights",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.mindfulinsights.com/logo.png"
+        }
+      }
+    }
+    </script>
+</head>
+
+<body class="bg-gradient-to-br from-blue-50 to-indigo-50">
+
+    <!-- Header with navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <img src="kumple-news.png" alt="कुंपळ न्यूज Logo" class="h-12 w-12 shrink-0 rounded-full">
+
+                <span class="text-xl font-bold text-gray-800">कुंपळ न्यूज</span>
+            </a>
+            <!-- Navigation -->
+            <nav class="hidden lg:flex items-center gap-4 overflow-x-auto whitespace-nowrap text-sm font-bold">
+                <a href="index.html" class="hover:text-indigo-400">HOME</a>
+                <a href="category.html?c=राजस्थान" class="flex items-center gap-1 hover:text-indigo-400">राजस्थान
+                    <span>▼</span></a>
+                <a href="category.html?c=क्राइम" class="flex items-center gap-1 hover:text-indigo-400">क्राइम <span>▼</span></a>
+                <a href="category.html?c=वीडियो" class="flex items-center gap-1 hover:text-indigo-400">वीडियो <span>▼</span></a>
+                <a href="category.html?c=भारत" class="flex items-center gap-1 hover:text-indigo-400">भारत <span>▼</span></a>
+                <a href="category.html?c=बॉलीवुड" class="flex items-center gap-1 hover:text-indigo-400">बॉलीवुड
+                    <span>▼</span></a>
+                <a href="category.html?c=राजनीति" class="flex items-center gap-1 hover:text-indigo-400">राजनीति <span>▼</span></a>
+                <a href="category.html?c=खेल" class="flex items-center gap-1 hover:text-indigo-400">खेल <span>▼</span></a>
+                <a href="category.html?c=लाइफस्टाइल" class="flex items-center gap-1 hover:text-indigo-400">लाइफस्टाइल
+                    <span>▼</span></a>
+                <button type="button" id="more-btn" aria-expanded="false" class="flex items-center gap-1 font-bold hover:text-indigo-400">MORE <span>▼</span></button>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <a href="https://www.facebook.com/Kumpalnews" target="_blank" rel="noopener" class="shrink-0 whitespace-nowrap rounded-full bg-[#1877f2] px-4 py-1.5 text-sm font-bold text-white">f Follow</a>
+                <button id="mobile-menu-button" class="lg:hidden text-gray-500 hover:text-gray-800 focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200">
+            <div class="px-4 py-4 space-y-4">
+
+                <a href="index.html" class="block font-semibold text-gray-800">Home</a>
+
+                <div class="border-t pt-3">
+                    <p class="text-xs font-bold text-gray-500 mb-2 uppercase">Categories</p>
+
+                    <a href="category.html?c=राजस्थान" class="block py-1 text-gray-800 hover:text-indigo-600">राजस्थान</a>
+                    <a href="category.html?c=क्राइम" class="block py-1 text-gray-800 hover:text-indigo-600">क्राइम</a>
+                    <a href="category.html?c=वीडियो" class="block py-1 text-gray-800 hover:text-indigo-600">वीडियो</a>
+                    <a href="category.html?c=भारत" class="block py-1 text-gray-800 hover:text-indigo-600">भारत</a>
+                    <a href="category.html?c=बॉलीवुड" class="block py-1 text-gray-800 hover:text-indigo-600">बॉलीवुड</a>
+                    <a href="category.html?c=राजनीति" class="block py-1 text-gray-800 hover:text-indigo-600">राजनीति</a>
+                    <a href="category.html?c=खेल" class="block py-1 text-gray-800 hover:text-indigo-600">खेल</a>
+                    <a href="category.html?c=लाइफस्टाइल" class="block py-1 text-gray-800 hover:text-indigo-600">लाइफस्टाइल</a>
+                    <div id="more-mobile"></div>
+                </div>
+
+                <div class="border-t pt-3">
+                    <a href="about.html" class="block py-1 text-gray-800 hover:text-indigo-600">About</a>
+                    <a href="contact.html" class="block py-1 text-gray-800 hover:text-indigo-600">Contact</a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+    <div id="breaking-banner" class="hidden bg-red-600 text-white text-center font-semibold px-4 py-2"></div>
+
+    <!-- Hero section -->
+    <section class="bg-indigo-700 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1
+                class="text-2xl sm:text-4xl md:text-5xl font-bold mb-4 flex items-center justify-center gap-4 text-center flex-wrap">
+                <span>Welcome to</span>
+                <img src="kumple-news.png" alt="कुंपळ न्यूज" class="h-24 w-24 md:h-32 md:w-32 shrink-0 rounded-full">
+            </h1>
+
+
+
+            <p class="text-base sm:text-xl md:text-2xl max-w-3xl mx-auto mb-8 px-2">राष्ट्रहित सर्वोपरि</p>
+            <div class="flex justify-center">
+                <a href="#featured"
+                    class="bg-white text-indigo-700 hover:bg-indigo-50 px-6 py-3 rounded-full font-semibold transition">Read
+                    Latest Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter signup -->
+    <section class="bg-white py-8 shadow-inner">
+        <div class="container mx-auto px-3 sm:px-4 lg:px-6">
+            <div class="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <h3 class="text-lg font-semibold text-gray-800">Stay updated with our latest insights</h3>
+                    <p class="text-gray-600">Get Trending articles delivered straight to your inbox</p>
+                </div>
+                <form class="flex w-full md:w-auto">
+                    <input type="email" placeholder="Your email address"
+                        class="px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:border-indigo-300 flex-grow"
+                        required>
+                    <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-r-md transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured posts -->
+    <section id="featured" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Articles</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            </div>
+            <div class="text-center mt-12">
+                <a href="category.html"
+                    class="inline-block border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white px-6 py-3 rounded-full font-semibold transition">View
+                    All Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent posts -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Top Articles</h2>
+            <div id="top-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+
+    <!-- Single featured article -->
+    <section id="editors-pick" class="hidden py-16 bg-gradient-to-br from-indigo-900 to-purple-900 text-white">
+        <div class="container mx-auto px-4"><div class="max-w-4xl mx-auto" id="pick-box"></div></div>
+    </section>
+
+    <section class="py-16 bg-gray-50 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Meet Our Authors</h2>
+
+            <div class="author-slider-container relative">
+                <button id="prev-author-btn"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full shadow-lg z-10 opacity-75 hover:opacity-100 transition-opacity">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <button id="next-author-btn"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-800 text-white p-2 rounded-full shadow-lg z-10 opacity-75 hover:opacity-100 transition-opacity">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+
+                <div class="author-slider-wrapper flex transition-transform duration-500 ease-in-out">
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 px-4"
+                        data-author="amar-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="uncleji.png" alt="Amar Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Amar Singh</h3>
+                        <p class="text-gray-600 mb-2">Technology Editor</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="rajveer-singh">
+                        <div
+                            class="w-20 h-20 sm:w-24 sm:h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="rajveer.jpg" alt="Rajveer Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Rajveer Singh</h3>
+                        <p class="text-gray-600 mb-2">Lifestyle Writer</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="kuldeep-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="banaaji.jpg" alt="Kuldeep Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Kuldeep Singh</h3>
+                        <p class="text-gray-600 mb-2">Personal Growth</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="manendra-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="manu.jpg" alt="Manendra Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Manendra Singh</h3>
+                        <p class="text-gray-600 mb-2">Wellness Expert</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="abhay-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="abhay.jpg" alt="Abhay Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Abhay Singh</h3>
+                        <p class="text-gray-600 mb-2">Financial Expert</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="devendra-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="devendra.png" alt="Devendra Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Devendra Singh</h3>
+                        <p class="text-gray-600 mb-2">Marketing Strategist</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="text-center cursor-pointer author-card flex-shrink-0 w-1/4 px-4"
+                        data-author="lokendra-singh">
+                        <div class="w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <img src="lokendra.jpg" alt="Lokendra Singh" class="rounded-full">
+                        </div>
+                        <h3 class="font-semibold text-lg">Lokendra Singh</h3>
+                        <p class="text-gray-600 mb-2">Medical Analyist</p>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://www.instagram.com/kumpal.news"
+                                class="text-green-400 hover:text-green-600 text-xl">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="author-detail-section" class="py-16 bg-gray-100 hidden">
+        <div class="container mx-auto px-4">
+            <button id="back-to-authors-btn"
+                class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg mb-8 inline-flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                        clip-rule="evenodd" />
+                </svg>
+                Back to All Authors
+            </button>
+
+            <div id="author-details-container" class="bg-white shadow rounded-lg p-6">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-indigo-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Ready to Start Your Own Blog?</h2>
+                <p class="text-xl mb-8">Join the कुंपळ न्यूज team and contribute to a clearer understanding of the
+                    world.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="contibuter.html"
+                        class="bg-white text-indigo-700 hover:bg-indigo-50 px-6 py-3 rounded-full font-semibold transition">Become
+                        a Contributor</a>
+                    <a href="author-guidelines.html"
+                        class="border-2 border-white text-white hover:bg-white hover:text-indigo-700 px-6 py-3 rounded-full font-semibold transition">View
+                        Author Guidelines</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <img src="kumple-news.png" alt="कुंपळ न्यूज Logo"
+                            class="h-12 w-12 shrink-0 rounded-full">
+                        <span class="text-xl font-bold text-white">कुंपळ न्यूज</span>
+                    </div>
+                    <p class="mb-4">राष्ट्रहित सर्वोपरि</p>
+                    <div class="flex space-x-4 mt-4 text-2xl">
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/kumpal.news" class="text-pink-500 hover:text-pink-700">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <!-- Facebook -->
+                        <a href="https://www.facebook.com/Kumpalnews" class="text-blue-600 hover:text-blue-800">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Categories</h3>
+                    <ul class="space-y-2">
+                        <li><a href="category.html?c=भारत" class="hover:text-white transition">India</a></li>
+                        <li><a href="category.html?c=लाइफस्टाइल" class="hover:text-white transition">Lifestyle</a></li>
+                        <li><a href="category.html?c=क्राइम" class="hover:text-white transition">Crime</a></li>
+                        <li><a href="category.html?c=बॉलीवुड" class="hover:text-white transition">Bollywood</a></li>
+                        <li><a href="category.html?c=राजनीति" class="hover:text-white transition">Politics</a></li>
+                        <li><a href="category.html?c=खेल" class="hover:text-white transition">Sports</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                        <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="terms-of-services.html" class="hover:text-white transition">Terms of Service</a>
+                        </li>
+                        <li><a href="contibuter.html" class="hover:text-white transition">Write for Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-white">Subscribe</h3>
+                    <p class="mb-4">Get the latest articles and resources in your inbox each week.</p>
+                    <form>
+                        <div class="flex mb-2">
+                            <input type="email" placeholder="Your email address"
+                                class="px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded-l-md focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 flex-grow"
+                                required>
+                            <button type="submit"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-r-md transition">Go</button>
+                        </div>
+                        <p class="text-xs text-gray-500">We respect your privacy. Unsubscribe at any time.</p>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-sm text-center">
+                <p>&copy; 2025 कुंपळ न्यूज. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Newsletter form submission
+        const newsletterForms = document.querySelectorAll('form');
+        newsletterForms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = form.querySelector('input[type="email"]');
+                if (emailInput.value) {
+                    // In a real implementation, this would send the data to a server
+                    alert('Thank you for subscribing! You will receive our next newsletter.');
+                    emailInput.value = '';
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+    
+
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+        const htmlEl = document.documentElement;
+
+        // ✅ FIX: run only if elements exist
+        if (themeToggle && themeIcon) {
+
+            // Initial check
+            if (
+                localStorage.getItem("theme") === "dark" ||
+                (!("theme" in localStorage) &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches)
+            ) {
+                htmlEl.classList.add("dark");
+                themeIcon.textContent = "☀️";
+            } else {
+                htmlEl.classList.remove("dark");
+                themeIcon.textContent = "🌙";
+            }
+
+            // On toggle
+            themeToggle.addEventListener("click", () => {
+                htmlEl.classList.toggle("dark");
+
+                if (htmlEl.classList.contains("dark")) {
+                    themeIcon.textContent = "☀️";
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    themeIcon.textContent = "🌙";
+                    localStorage.setItem("theme", "light");
+                }
+            });
+        }
+    </script>
+
+
+    <script>
+        const authorsData = {
+            'amar-singh': {
+                name: 'Amar Singh',
+                title: 'Technology Editor',
+                image: 'uncleji.png',
+                bio: 'Amar Singh is a seasoned technology editor with over 15 years of experience covering the latest trends in software development, artificial intelligence, and cybersecurity. He is passionate about demystifying complex technical concepts for a broader audience and has a knack for spotting the next big thing in tech. When he\'s not writing, Amar enjoys tinkering with new gadgets and exploring the outdoors.',
+                social: {
+                },
+                socialColors: { // Tailwind colors for social icons
+                }
+            },
+            'rajveer-singh': {
+                name: 'Rajveer Singh',
+                title: 'Lifestyle Writer',
+                image: 'rajveer.jpg',
+                bio: 'Rajveer Singh is a celebrated lifestyle writer focusing on travel, wellness, and sustainable living. His articles inspire readers to live more fulfilling lives and explore new experiences. Rajveer believes in the power of mindfulness and conscious choices to enhance everyday living.',
+                social: {
+                    instagram: '#' // Example: different social media
+                },
+                socialColors: {
+                    instagram: 'text-green-500 hover:text-green-700'
+                }
+            },
+            'kuldeep-singh': {
+                name: 'Kuldeep Singh',
+                title: 'Personal Growth Coach',
+                image: 'banaaji.jpg',
+                bio: 'Kuldeep Singh is a dedicated personal growth coach and author, specializing in productivity, habit formation, and achieving personal goals. He provides practical strategies and insights to help individuals unlock their full potential and lead purpose-driven lives.',
+                social: {
+                },
+                socialColors: {
+                }
+            },
+            'manendra-singh': {
+                name: 'Manendra Singh',
+                title: 'Wellness Expert',
+                image: 'manu.jpg',
+                bio: 'Manendra Singh is a renowned wellness expert and advocate for holistic health. His work emphasizes the importance of balancing physical, mental, and emotional well-being through practical advice on nutrition, exercise, and stress management.',
+                social: {
+                    instagram: '#'
+                },
+                socialColors: {
+                    instagram: 'text-pink-500 hover:text-pink-700'
+                }
+            },
+            'abhay-singh': {
+                name: 'Abhay Singh',
+                title: 'Financial Expert',
+                image: 'abhay.jpg',
+                bio: 'Abhay Singh is a financial expert dedicated to helping individuals navigate the complexities of personal finance. He specializes in investment strategies, budgeting, and retirement planning, aiming to empower readers with financial literacy.',
+                social: {
+                },
+                socialColors: {
+                }
+            },
+            'devendra-singh': {
+                name: 'Devendra Singh',
+                title: 'Marketing Strategist',
+                image: 'devendra.png',
+                bio: 'Devendra Singh is a creative marketing strategist with a flair for digital campaigns and brand storytelling. He helps businesses connect with their target audience through innovative and effective marketing solutions.',
+                social: {
+                    instagram: '#'
+                },
+                socialColors: {
+                    instagram: 'text-purple-500 hover:text-purple-700'
+                }
+            },
+            'lokendra-singh': {
+                name: 'Lokendra Singh',
+                title: 'Marketing Strategist',
+                image: 'lokendra.jpg',
+                bio: 'Lokendra Singh is a creative marketing strategist with a flair for digital campaigns and brand storytelling. He helps businesses connect with their target audience through innovative and effective marketing solutions.',
+                social: {
+                    instagram: '#'
+                },
+                socialColors: {
+                    instagram: 'text-purple-500 hover:text-purple-700'
+                }
+            }
+        };
+
+        const authorDetailSection = document.getElementById('author-detail-section');
+        const authorDetailsContainer = document.getElementById('author-details-container');
+        const backToAuthorsBtn = document.getElementById('back-to-authors-btn');
+        const mainAuthorSection = document.querySelector('.bg-gray-50'); // This now contains the slider
+
+        const authorSliderWrapper = document.querySelector('.author-slider-wrapper');
+        const prevAuthorBtn = document.getElementById('prev-author-btn');
+        const nextAuthorBtn = document.getElementById('next-author-btn');
+
+        const allAuthorCards = document.querySelectorAll('.author-card');
+        const numAuthors = allAuthorCards.length;
+        const authorsPerPage = 4; // Number of authors visible at once (adjust as needed for responsiveness)
+        let currentPage = 0;
+
+        // Helper to calculate the maximum allowed page index
+        function getMaxPage() {
+            return Math.ceil(numAuthors / authorsPerPage) - 1;
+        }
+
+        function updateSliderPosition() {
+            const cardWidthPercentage = 100 / authorsPerPage;
+            let offset = -currentPage * cardWidthPercentage;
+
+            // If on the last page and it's not full, adjust the offset
+            const remainingAuthors = numAuthors - (currentPage * authorsPerPage);
+            if (remainingAuthors < authorsPerPage && remainingAuthors > 0) {
+                // Calculate the exact offset to show the last 'remainingAuthors' fully
+                offset = -(numAuthors - authorsPerPage) * cardWidthPercentage;
+            } else if (remainingAuthors === 0 && numAuthors > 0 && currentPage === getMaxPage() + 1) {
+                // Handle the case where we might have gone one page too far, loop back to the last actual page
+                offset = -(numAuthors - authorsPerPage) * cardWidthPercentage;
+                currentPage = getMaxPage();
+            }
+
+
+            authorSliderWrapper.style.transform = `translateX(${offset}%)`;
+
+            prevAuthorBtn.classList.toggle('hidden', currentPage === 0);
+            // Show next button only if there are authors beyond the current view
+            nextAuthorBtn.classList.toggle('hidden', currentPage >= getMaxPage());
+        }
+
+        function showNextAuthors() {
+            if (currentPage < getMaxPage()) {
+                currentPage++;
+            } else {
+                currentPage = 0; // Loop back to the beginning
+            }
+            updateSliderPosition();
+        }
+
+        function showPrevAuthors() {
+            if (currentPage > 0) {
+                currentPage--;
+            } else {
+                currentPage = getMaxPage(); // Loop to the end
+            }
+            updateSliderPosition();
+        }
+
+        function showAuthorDetails(authorId) {
+            const author = authorsData[authorId];
+            if (!author) {
+                console.error('Author data not found for:', authorId);
+                return;
+            }
+
+            authorDetailsContainer.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center md:items-start space-y-6 md:space-y-0 md:space-x-8">
+                <div class="flex-shrink-0">
+                    <img src="${author.image}" alt="${author.name}" class="w-48 h-48 rounded-full object-cover shadow-lg">
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-2">${author.name}</h2>
+                    <p class="text-xl text-gray-600 mb-4">${author.title}</p>
+                    <p class="text-gray-700 leading-relaxed max-w-prose">
+                        ${author.bio}
+                    </p>
+                    <div class="mt-6 flex justify-center md:justify-start space-x-4">
+                        ${Object.keys(author.social).map(platform => `
+                            <a href="${author.social[platform]}" class="${author.socialColors[platform]} flex items-center space-x-1">
+                                ${platform === 'instagram' ? `
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                `: ''}
+                                <span>${platform.charAt(0).toUpperCase() + platform.slice(1)}</span>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+
+            mainAuthorSection.classList.add('hidden');
+            authorDetailSection.classList.remove('hidden');
+        }
+
+        allAuthorCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const authorId = card.dataset.author;
+                showAuthorDetails(authorId);
+            });
+        });
+
+        backToAuthorsBtn.addEventListener('click', () => {
+            authorDetailSection.classList.add('hidden');
+            mainAuthorSection.classList.remove('hidden');
+        });
+
+        nextAuthorBtn.addEventListener('click', showNextAuthors);
+        prevAuthorBtn.addEventListener('click', showPrevAuthors);
+
+        // Initial slider position
+        updateSliderPosition();
+
+        // Adjust slider on window resize (important for responsive design)
+        window.addEventListener('resize', () => {
+            // Recalculate authorsPerPage based on current screen width if needed
+            // For now, we'll keep it simple and just update position.
+            updateSliderPosition();
+        });
+    </script>
+
+
+
+    <!-- ✅ Correct Firebase SDK for plain HTML (v9 compat) -->
+
+    
+
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="common.js"></script>
+<script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const container = document.querySelector("#featured .grid");
+            if (!container) {
+                console.error("Featured grid not found");
+                return;
+            }
+
+            db.collection("blogs").orderBy("date", "desc").limit(12).get()
+                .then(s => { container.innerHTML = s.docs.map(d => card(d.id, d.data())).join(""); })
+                .catch(e => { console.error(e); container.textContent = "Failed to load posts."; });
+        });
+    </script>
+
+
+<script>
+db.collection("blogs").where("top", "==", true).get().then(s => {
+  document.getElementById("top-grid").innerHTML = s.docs.sort((a, b) => (b.data().date?.seconds || 0) - (a.data().date?.seconds || 0))
+    .map(d => card(d.id, d.data())).join("") || "<p>No top articles yet.</p>";
+}).catch(console.error);
+document.querySelectorAll("form").forEach(f => {
+  const input = f.querySelector('input[type="email"]');
+  if (!input) return;
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const email = input.value.trim().toLowerCase();
+    if (!email || !input.checkValidity()) return input.reportValidity();
+    db.collection("subscribers").doc(email).set({ email, date: firebase.firestore.FieldValue.serverTimestamp() })
+      .then(() => { f.reset(); alert("Subscribed!"); })
+      .catch(err => alert(err.code === "permission-denied" ? "This email may already be subscribed." : "Could not subscribe."));
+  });
+});
+</script>
+<script>
+db.collection("blogs").where("pick", "==", true).get().then(s => {
+  const latest = s.docs.sort((a, b) => (b.data().pickedAt?.seconds || 0) - (a.data().pickedAt?.seconds || 0))[0];
+  if (!latest) return;
+  const b = latest.data();
+  document.getElementById("pick-box").innerHTML = `
+    <span class="inline-block bg-indigo-500 text-sm font-semibold px-3 py-1 rounded-full mb-4">Editor's Pick</span>
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">${esc(b.title)}</h2>
+    <p class="text-lg text-indigo-100 mb-6">${esc(b.summary || (b.content || "").slice(0, 180) + "...")}</p>
+    <p class="text-sm text-indigo-200 mb-8">By ${esc(b.author || "Unknown")} • ${fmtDate(b.date)}</p>
+    <a href="view-post.html?id=${encodeURIComponent(latest.id)}" class="inline-block bg-white text-indigo-900 px-6 py-3 rounded-full font-semibold">Read Full Article</a>`;
+  document.getElementById("editors-pick").classList.remove("hidden");
+}).catch(console.error);
+</script>
+<div id="more-menu" class="hidden fixed z-50 bg-white text-gray-800 shadow-lg rounded-lg py-2 min-w-[10rem] max-h-80 overflow-y-auto"></div>
+<script>
+// MORE lists every category that is not already in the menu
+(async () => {
+  const shown = "राजस्थान,क्राइम,वीडियो,भारत,बॉलीवुड,राजनीति,खेल,लाइफस्टाइल".split(",");
+  const menu = document.getElementById("more-menu"), btn = document.getElementById("more-btn");
+  const fill = list => {
+    const html = list.filter(c => !shown.includes(c.id))
+      .map(c => `<a href="category.html?c=${encodeURIComponent(c.id)}" class="block px-4 py-1 hover:text-indigo-600">${esc(c.hi)}</a>`).join("");
+    menu.innerHTML = document.getElementById("more-mobile").innerHTML = html;
+  };
+  const toggle = open => { menu.classList.toggle("hidden", !open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const r = btn.getBoundingClientRect();
+    menu.style.top = r.bottom + 8 + "px";
+    menu.style.right = Math.max(8, innerWidth - r.right) + "px";
+    toggle(menu.classList.contains("hidden"));
+  });
+  document.addEventListener("click", () => toggle(false));
+  addEventListener("scroll", () => toggle(false));
+  fill(DEFAULT_CATS);
+  try {
+    const added = (await db.collection("categories").get()).docs.map(d => ({ hi: d.data().hi || d.id, id: d.id }));
+    fill([...DEFAULT_CATS, ...added.filter(a => !DEFAULT_CATS.some(c => c.id === a.id))]);
+  } catch (e) { console.error(e); }
+})();
+</script>
+<script>
+db.collection("settings").doc("site").onSnapshot(doc => {
+  const s = doc.data() || {}, el = document.getElementById("breaking-banner");
+  el.textContent = "Breaking: " + (s.breakingText || "");
+  el.classList.toggle("hidden", !(s.breakingActive && s.breakingText));
+}, console.error);
+</script>
+</body>
+
+</html>

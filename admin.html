@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - कुंपळ न्यूज</title><link rel="icon" href="kumple-news.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style type="text/tailwindcss">
+body{font-family:'Open Sans',sans-serif} h1,h2{font-family:Merriweather,serif}
+.btn{@apply bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-800}
+.in{@apply w-full border rounded-lg px-3 py-2 bg-white}
+.box{@apply bg-white rounded-xl shadow-md p-4}
+.link{@apply text-indigo-700 font-semibold hover:underline mr-3}
+th,td{@apply text-left p-3 border-b}
+#side.mini{@apply md:w-16} #side.mini .lbl{@apply md:hidden}
+</style><style>
+@media (max-width: 767px) {
+  #view .in { width: 100% !important; font-size: 16px; }
+  #view tr:first-child { display: none; }
+  #view tr, #view td { display: block; }
+  #view tr { border-bottom: 1px solid #ddd; padding: .5rem 0; }
+  #view td { border: 0; padding: .25rem; white-space: normal; }
+  #view td[data-l]:not([data-l=""])::before { content: attr(data-l) ": "; font-weight: 600; }
+}
+</style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+<form id="login" class="box max-w-sm mx-auto mt-20 space-y-3"><h2 class="text-xl">कुंपळ न्यूज admin</h2><input name="email" type="email" class="in" placeholder="Email" required><input name="password" type="password" class="in" placeholder="Password" required><button class="btn">Log in</button><p id="msg" class="text-sm text-red-600"></p></form>
+<div id="app" class="hidden min-h-screen">
+<aside id="side" class="fixed md:sticky top-0 z-20 h-screen w-60 shrink-0 bg-indigo-700 text-white p-3 -translate-x-full md:translate-x-0 transition-all"><h2 class="lbl p-2 text-xl">कुंपळ न्यूज</h2><nav id="nav"></nav></aside>
+<div class="flex-1 min-w-0"><header class="bg-white shadow p-3 flex gap-3 items-center"><button id="menu" class="text-2xl px-2" aria-label="Toggle sidebar">☰</button><h1 id="title" class="text-xl"></h1></header><main id="view" class="p-4 space-y-4"></main></div>
+</div>
+<dialog id="modal" class="rounded-xl p-5 w-[95%] max-w-xl backdrop:bg-black/50"><form id="form" class="space-y-3"></form></dialog>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="common.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const day = t => t?.toDate ? t.toDate().toLocaleDateString("en-CA") : "";
+const SITE_AUTHORS = [["Amar Singh","Technology Editor","uncleji.png"],["Rajveer Singh","Lifestyle Writer","rajveer.jpg"],["Kuldeep Singh","Personal Growth Coach","banaaji.jpg"],["Manendra Singh","Wellness Expert","manu.jpg"],["Abhay Singh","Financial Expert","abhay.jpg"],["Devendra Singh","Marketing Strategist",""],["Lokendra Singh","Medical Analyst","lokendra.jpg"]];
+const col = name => firebase.firestore().collection(name);
+const rows = async name => (await col(name).get()).docs.map(d => ({ ...d.data(), id: d.id }));
+async function load() {
+  const [live, drafts, cats, authors, subs, site] = await Promise.all([...["blogs","drafts","categories","authors","subscribers"].map(rows), col("settings").doc("site").get()]);
+  const post = status => p => ({ ...p, status, raw: { ...p, status }, category: p.categories?.[0] || "", author: p.author || "", views: p.views || 0, date: day(p.date), image: p.imageUrl || "" });
+  S = {
+    articles: [...live.map(post("Published")), ...drafts.map(post("Draft"))].sort((x, y) => y.date.localeCompare(x.date)),
+    categories: [...DEFAULT_CATS.map(c => cats.find(x => x.id === c.id) || c), ...cats.filter(x => !DEFAULT_CATS.some(c => c.id === x.id))],
+    authors, subscribers: subs.map(s => ({ email: s.email, date: day(s.date) })),
+    settings: { siteName: "कुंपळ न्यूज", email: "", ...site.data() }
+  };
+}
+const fail = e => alert("Firebase error: " + e.message);
+const store = {
+  async upsert(type, item) {
+    if (type !== "articles") {
+      const { id, ...rest } = item;
+      await col(type).doc(id).set(rest, { merge: true });
+    } else {
+      const { id, raw = {}, category, image, status, date, ...v } = item;
+      const { id: _, status: __, ...old } = raw;
+      const same = date === day(raw.date);
+      const doc = { ...old, title: v.title, author: v.author, summary: v.summary, content: v.content, top: v.top, pick: v.pick,
+        ...(v.pick && !raw.pick ? { pickedAt: firebase.firestore.FieldValue.serverTimestamp() } : {}), imageUrl: image,
+        categories: category === raw.categories?.[0] ? raw.categories : [category],
+        date: same && raw.date ? raw.date : firebase.firestore.Timestamp.fromDate(new Date(date + "T12:00:00")) };
+      const [to, from] = status === "Draft" ? ["drafts", "blogs"] : ["blogs", "drafts"];
+      const batch = firebase.firestore().batch();
+      // merge keeps view counts that arrived while the form was open
+      delete doc.views;
+      if (raw.status !== status && raw.views) doc.views = raw.views;
+      batch.set(col(to).doc(id), doc, { merge: true });
+      batch.delete(col(from).doc(id));
+      await batch.commit();
+    }
+    await load();
+  },
+  async remove(type, id) {
+    if (type === "articles") type = S.articles.find(x => x.id === id).status === "Draft" ? "drafts" : "blogs";
+    await col(type).doc(id).delete();
+    await load();
+  }
+};
+let S, tab = "Overview", q = "", fc = "", fs = "";
+const tabs = { Overview: "📊", Articles: "📰", Categories: "🗂️", Authors: "✍️", Subscribers: "✉️", Settings: "⚙️" };
+const catName = id => { const c = S.categories.find(x => x.id === id); return c ? `${c.hi} / ${c.en}` : "—"; };
+const authName = id => id || "—";
+const count = (key, id) => S.articles.filter(a => a[key] === id).length;
+const table = (heads, rows) => `<div class="box overflow-x-auto"><table class="w-full text-sm"><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr>${rows.join("") || `<tr><td colspan="${heads.length}">Nothing found</td></tr>`}</table></div>`;
+const btn = (act, label, id = "") => `<button class="link" data-act="${act}" data-id="${esc(id)}">${label}</button>`;
+const add = (act, label) => `<button class="btn" data-act="${act}">${label}</button>`;
+const opts = (list, sel) => list.map(([v, l]) => `<option value="${esc(v)}" ${v === sel ? "selected" : ""}>${esc(l)}</option>`).join("");
+const catOpts = () => S.categories.map(c => [c.id, `${c.hi} / ${c.en}`]);
+const views = {
+  Overview() {
+    const live = S.articles.filter(a => a.status === "Published");
+    const total = list => list.reduce((s, a) => s + a.views, 0);
+    const num = n => n.toLocaleString("en-IN");
+    const sums = S.categories.map(c => [c.en, total(live.filter(a => a.raw.categories?.includes(c.id)))]), max = Math.max(1, ...sums.map(s => s[1]));
+    const cards = [["Total Articles", S.articles.length], ["Total Views", num(total(live))], ["Active Authors", new Set(live.map(a => a.author).filter(Boolean)).size], ["Newsletter Subscribers", S.subscribers.length]];
+    const pick = live.filter(a => a.pick).sort((x, y) => (y.raw.pickedAt?.seconds || 0) - (x.raw.pickedAt?.seconds || 0))[0];
+    const top = [...live].sort((x, y) => y.views - x.views).slice(0, 5);
+    const names = [...new Set([...S.authors.map(a => a.name), ...live.map(a => a.author)])].filter(Boolean)
+      .map(n => [n, live.filter(a => a.author === n)]).sort((x, y) => total(y[1]) - total(x[1]));
+    const issues = live.map(a => [a, [!a.image?.trim() && "image", !a.summary?.trim() && "summary"].filter(Boolean)]).filter(x => x[1].length);
+    return `<div class="flex flex-wrap gap-2">${add("article", "+ Write New Article")}${add("drafts", `Review Drafts (${S.articles.length - live.length})`)}</div>
+    <form id="breaking" class="box flex flex-wrap items-center gap-3"><h2>Breaking News Banner</h2>
+      <label class="flex gap-2"><input type="checkbox" name="breakingActive" ${S.settings.breakingActive ? "checked" : ""}>Show on home page</label>
+      <input name="breakingText" class="in flex-1 min-w-[12rem]" maxlength="160" placeholder="Headline" value="${esc(S.settings.breakingText)}"><button class="btn">Save banner</button></form>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">${cards.map(([l, v]) => `<div class="box"><p class="text-sm text-gray-500">${l}</p><p class="text-3xl font-bold text-indigo-700">${v}</p></div>`).join("")}</div>
+    <div class="box space-y-2"><h2>Homepage Spotlight</h2>
+      <p>Editor's Pick: <b>${pick ? esc(pick.title) : "None selected"}</b></p>
+      <p>${pick ? btn("article", "Edit pick", pick.id) : ""}${btn("swap", pick ? "Swap pick" : "Choose a pick")}</p>
+      <p>Top Articles: <b>${live.filter(a => a.top).length}</b></p>${btn("tops", "Edit Top Articles")}</div>
+    <h2>Top 5 Most Viewed</h2>
+    ${table(["Title", "Author", "Category", "Views", ""], top.map(a => `<tr><td>${esc(a.title)}</td><td>${esc(a.author)}</td><td>${esc(catName(a.category))}</td><td>${num(a.views)}</td><td>${btn("article", "Edit", a.id)}</td></tr>`))}
+    <div class="grid lg:grid-cols-2 gap-4 items-start">
+      <div class="box"><h2 class="mb-3">Views by category</h2>${sums.map(([n, v]) => `<div class="flex items-center gap-2 text-sm mb-2"><span class="w-20">${esc(n)}</span><div class="flex-1 bg-gray-100 rounded"><div class="h-4 bg-indigo-600 rounded" style="width:${v / max * 100}%"></div></div><span class="w-12 text-right">${num(v)}</span></div>`).join("")}</div>
+      <div><h2 class="mb-2">Author Performance</h2>${table(["Author", "Published", "Views"], names.map(([n, l]) => `<tr><td>${esc(n)}</td><td>${l.length}</td><td>${num(total(l))}</td></tr>`))}</div></div>
+    <div class="box ${issues.length ? "border-l-4 border-amber-500" : ""}"><h2 class="mb-2">Content Health (${issues.length})</h2>${issues.map(([a, m]) => `<p class="py-1">${esc(a.title)}: <span class="text-amber-700">missing ${m.join(" and ")}</span> ${btn("article", "Fix", a.id)}</p>`).join("") || "<p>All published articles have an image and summary.</p>"}</div>`;
+  },
+  Articles: () => `<div class="flex flex-wrap gap-2"><input id="q" class="in !w-64" placeholder="Search title or author" value="${esc(q)}"><select id="fc" class="in !w-auto">${opts([["", "All categories"], ...catOpts()], fc)}</select><select id="fs" class="in !w-auto">${opts([["", "All statuses"], ...["Published", "Draft", "Top", "Editor's Pick"].map(s => [s, s])], fs)}</select>${add("article", "+ Write New Article")}</div><div id="rows">${articleTable()}</div>`,
+  Categories: () => add("category", "+ Add Category") + table(["Hindi", "English", "Articles", ""], S.categories.map(c => `<tr><td>${esc(c.hi)}</td><td>${esc(c.en)}</td><td>${count("category", c.id)}</td><td>${btn("category", "Edit", c.id)}</td></tr>`)),
+  Authors: () => add("author", "+ Add Author") + (S.authors.length ? "" : " " + btn("import", "Import the 7 site authors")) + `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${S.authors.map(a => `<div class="box"><img src="${esc(a.photo || "kumple-news.png")}" alt="" class="w-16 h-16 rounded-full object-cover mb-2"><h2>${esc(a.name)}</h2><p class="text-sm text-gray-500">${esc(a.role)}, ${count("author", a.name)} article(s)</p>${btn("author", "Edit", a.id)}${btn("delAuthor", "Delete", a.id)}</div>`).join("")}</div>`,
+  Subscribers: () => `<div class="flex gap-2"><input id="q" class="in" placeholder="Search email" value="${esc(q)}">${add("csv", "Export CSV")}</div><div id="rows">${subTable()}</div>`,
+  Settings: () => `<form id="settings" class="box space-y-3 max-w-lg"><label class="block">Site name<input name="siteName" class="in" value="${esc(S.settings.siteName)}"></label><label class="block">Contact email<input name="email" type="email" class="in" value="${esc(S.settings.email)}"></label><button class="btn">Save settings</button></form>`
+};
+function articleTable() {
+  const list = S.articles.filter(a => (a.title + authName(a.author)).toLowerCase().includes(q.toLowerCase()) && (!fc || a.category === fc) && (!fs || a.status === fs || (fs === "Top" && a.top) || (fs === "Editor's Pick" && a.pick)));
+  return table(["Title", "Category", "Author", "Publish Date", "Status", ""], list.map(a => `<tr><td>${esc(a.title)}</td><td>${esc(catName(a.category))}</td><td>${esc(authName(a.author))}</td><td>${esc(a.date)}</td><td>${[a.status, a.top && "Top", a.pick && "Editor's Pick"].filter(Boolean).map(s => `<span class="inline-block bg-indigo-100 text-indigo-800 text-xs rounded-full px-2 py-1 m-0.5">${s}</span>`).join("")}</td><td class="whitespace-nowrap">${btn("article", "Edit", a.id)}${btn("delArticle", "Delete", a.id)}</td></tr>`));
+}
+const subList = () => S.subscribers.filter(s => s.email.toLowerCase().includes(q.toLowerCase()));
+function subTable() { return table(["Email", "Subscribed"], subList().map(s => `<tr><td>${esc(s.email)}</td><td>${esc(s.date)}</td></tr>`)); }
+function render() {
+  $("title").textContent = tab;
+  $("nav").innerHTML = Object.entries(tabs).map(([t, i]) => `<button data-tab="${t}" title="${t}" class="flex gap-3 w-full p-2 rounded-lg ${t === tab ? "bg-white text-indigo-700" : "hover:bg-indigo-600"}"><span>${i}</span><span class="lbl">${t === "Overview" ? "Overview (Analytics)" : t === "Articles" ? "Articles (Manage Posts)" : t === "Subscribers" ? "Newsletter Subscribers" : t}</span></button>`).join("");
+  $("view").innerHTML = views[tab]();
+}
+// Field: [name, label, type, options]
+const forms = {
+  article: ["articles", () => [["title","Title"],["category","Category","select",catOpts()],["author","Author","select",[...new Set([...S.authors.map(a => a.name), ...S.articles.map(a => a.author)])].filter(Boolean).map(n => [n, n])],["date","Publish date","date"],["status","Status","select",[["Published","Published"],["Draft","Draft"]]],["summary","Summary","area"],["content","Content","area"],["image","Image URL","text"],["top","Show in Top Articles","checkbox"],["pick","Editor's Pick","checkbox"]]],
+  category: ["categories", () => [["hi","Hindi name"],["en","English name"]]],
+  author: ["authors", () => [["name","Name"],["role","Role / Title"],["photo","Profile Photo URL","text"]]]
+};
+function openForm(kind, id) {
+  const [type, fields] = forms[kind], old = S[type].find(x => x.id === id), item = old || { date: new Date().toLocaleDateString("en-CA"), status: "Draft" };
+  $("form").innerHTML = `<h2 class="text-lg">${old ? "Edit" : "Add"} ${kind}</h2>` + fields().map(([n, l, t = "req", o]) => t === "checkbox" ? `<label class="flex gap-2"><input type="checkbox" name="${n}" ${item[n] ? "checked" : ""}>${l}</label>` : `<label class="block text-sm">${l}${t === "select" ? `<select name="${n}" class="in" required>${opts(o, item[n])}</select>` : t === "area" ? `<textarea name="${n}" class="in" rows="${n === "content" ? 6 : 2}">${esc(item[n])}</textarea>` : `<input name="${n}" type="${t === "date" ? "date" : "text"}" class="in" value="${esc(item[n])}" ${t === "text" ? "" : "required"}>`}</label>`).join("") + `<button class="btn">Save</button> <button type="button" class="link" data-act="close">Cancel</button>`;
+  $("form").onsubmit = async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    if (kind === "article") { data.top = "top" in data; data.pick = "pick" in data; }
+    try { await store.upsert(type, { ...old, ...data, id: old?.id || (type === "categories" ? data.hi.trim().replace(/\//g, "-") : col(type).doc().id) }); $("modal").close(); render(); } catch (err) { fail(err); }
+  };
+  $("modal").showModal();
+}
+function exportCsv() {
+  const cell = v => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["email,subscribed\n" + subList().map(s => cell(s.email) + "," + cell(s.date)).join("\n")], { type: "text/csv" }));
+  a.download = "subscribers.csv"; a.click();
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act],[data-tab]");
+  if (!el) return;
+  const { tab: t, act, id } = el.dataset;
+  if (t) { tab = t; q = fc = fs = ""; $("side").classList.add("-translate-x-full"); return render(); }
+  if (forms[act]) return openForm(act, id);
+  if (act === "close") $("modal").close();
+  const jump = { drafts: "Draft", swap: "", tops: "Top" };
+  if (act in jump) { tab = "Articles"; q = fc = ""; fs = jump[act]; render(); }
+  if (act === "csv") exportCsv();
+  if (act === "delArticle" && confirm("Delete this article?")) { store.remove("articles", id).then(render).catch(fail); }
+  if (act === "delAuthor") {
+    if (count("author", S.authors.find(x => x.id === id).name)) alert("Reassign or delete this author's articles first.");
+    else if (confirm("Delete this author?")) { store.remove("authors", id).then(render).catch(fail); }
+  }
+  if (act === "import") Promise.all(SITE_AUTHORS.map(([name, role, photo]) => col("authors").add({ name, role, photo }))).then(load).then(render).catch(fail);
+});
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if (!["q", "fc", "fs"].includes(id)) return;
+  if (id === "q") q = e.target.value; else if (id === "fc") fc = e.target.value; else fs = e.target.value;
+  $("rows").innerHTML = tab === "Articles" ? articleTable() : subTable();
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "settings") return;
+  e.preventDefault(); const changes = Object.fromEntries(new FormData(e.target)); Object.assign(S.settings, changes); col("settings").doc("site").set(changes, { merge: true }).then(() => alert("Settings saved."), fail);
+});
+$("menu").onclick = () => $("side").classList.toggle(matchMedia("(min-width:768px)").matches ? "mini" : "-translate-x-full");
+$("login").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target;
+  firebase.auth().signInWithEmailAndPassword(f.email.value, f.password.value).catch(err => $("msg").textContent = err.message);
+};
+firebase.auth().onAuthStateChanged(async user => {
+  if (!user) return;
+  try {
+    if (!(await col("admins").doc(user.uid).get()).exists) throw new Error("This account is not an admin.");
+    await load();
+    $("login").classList.add("hidden"); $("app").classList.replace("hidden", "flex"); render();
+  } catch (err) { $("msg").textContent = err.message; firebase.auth().signOut(); }
+});
+// Phone layout: label table cells, and close the sidebar on an outside tap
+new MutationObserver(() => document.querySelectorAll("#view table").forEach(t => {
+  const heads = [...t.rows[0].cells].map(c => c.textContent);
+  [...t.rows].slice(1).forEach(r => [...r.cells].forEach((c, i) => { if (c.colSpan === 1) c.dataset.l = heads[i]; }));
+})).observe($("view"), { childList: true, subtree: true });
+$("view").addEventListener("click", () => $("side").classList.add("-translate-x-full"));
+document.addEventListener("submit", e => {
+  if (e.target.id !== "breaking") return;
+  e.preventDefault();
+  const f = e.target, changes = { breakingActive: f.breakingActive.checked, breakingText: f.breakingText.value.trim() };
+  if (changes.breakingActive && !changes.breakingText) return alert("Type a headline first.");
+  col("settings").doc("site").set(changes, { merge: true }).then(() => { Object.assign(S.settings, changes); alert("Banner saved."); }, fail);
+});
+</script></body></html>

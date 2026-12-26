@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कुंपळ न्यूज</title>
+  <link rel="icon" href="kumple-news.png" type="image/x-icon" />
+  <script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .category-badge {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      margin: 0.25rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .category-badge.selected {
+      background-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+  </style>
+<style>
+img, iframe, video { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  header, header > div { flex-wrap: wrap; gap: .75rem; }
+  header nav, header nav ul { display: flex; flex-wrap: wrap; gap: .75rem; }
+  header nav a, header nav li { margin: 0 !important; }
+  h1 { font-size: 1.5rem !important; line-height: 2rem !important; }
+  input, select, textarea { font-size: 16px !important; }
+}
+</style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <h1 class="text-3xl font-bold">कुंपळ न्यूज</h1>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="#" class="hover:text-blue-200 transition">Home</a></li>
+          <li><a href="#" class="hover:text-blue-200 transition">Archive</a></li>
+          <li><a href="#" class="hover:text-blue-200 transition">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row gap-8">
+      <!-- Left Section -->
+      <div class="w-full md:w-2/3">
+
+        <!-- Auth Section -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+          <h2 class="text-2xl font-bold mb-4">Login or Sign Up</h2>
+          <input type="email" id="auth-email" placeholder="Email" class="w-full mb-3 px-4 py-2 border rounded-lg">
+          <input type="password" id="auth-password" placeholder="Password"
+            class="w-full mb-3 px-4 py-2 border rounded-lg">
+          <div class="flex gap-4">
+            <button id="login-btn" class="bg-blue-500 text-white px-4 py-2 rounded">Login</button>
+            <button id="logout-btn" class="bg-gray-600 text-white px-4 py-2 rounded hidden">Logout</button>
+          </div>
+          <p id="auth-status" class="mt-2 text-sm text-gray-500"></p>
+        </div>
+
+        <!-- Blog Form -->
+        <div id="blog-interface" class="hidden bg-white rounded-lg shadow-md p-6 mb-8">
+          <h2 class="text-2xl font-bold mb-4">Create New Post</h2>
+          <form id="blog-form">
+            <input type="text" id="title" placeholder="Post Title" class="w-full mb-4 px-4 py-2 border rounded-lg" />
+            <textarea id="content" rows="6" placeholder="Write your blog..."
+              class="w-full mb-4 px-4 py-2 border rounded-lg"></textarea>
+            <input type="text" id="image" placeholder="Image URL (optional)"
+              class="w-full mb-4 px-4 py-2 border rounded-lg">
+            <input type="file" id="image-file" accept="image/*" class="w-full mb-4" />
+            <input type="text" id="youtube" placeholder="YouTube Video Link (optional)"
+              class="w-full mb-4 px-4 py-2 border rounded-lg">
+            <input type="text" id="tags" placeholder="Tags (comma separated)"
+              class="w-full mb-4 px-4 py-2 border rounded-lg">
+            <input type="text" id="author" placeholder="Author Name" class="w-full mb-4 px-4 py-2 border rounded-lg">
+            <div class="mb-4">
+              <label class="block text-gray-700 font-medium mb-2">Selected Categories</label>
+              <div id="selected-categories" class="flex flex-wrap gap-2"></div>
+              <input type="hidden" id="categories" value="">
+            </div>
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Publish</button>
+          </form>
+        </div>
+
+        <!-- Placeholder for future posts rendering -->
+        <div id="posts-container"></div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="w-full md:w-1/3">
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h3 class="text-xl font-bold mb-4">Categories</h3>
+          <div id="categories-container" class="flex flex-wrap gap-2">
+            <span class="category-badge">राजस्थान</span>
+            <span class="category-badge">क्राइम</span>
+            <span class="category-badge">वीडियो</span>
+            <span class="category-badge">भारत</span>
+            <span class="category-badge">बॉलीवुड</span>
+            <span class="category-badge">राजनीति</span>
+            <span class="category-badge">खेल</span>
+            <span class="category-badge">लाइफस्टाइल</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-800 text-white py-6 text-center">
+    <h2 class="text-xl font-bold">कुंपळ न्यूज</h2>
+    <p class="text-gray-400">&copy; 2025 Kumple. All rights reserved.</p>
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+
+  <script src="firebase-config.js"></script>
+<script src="common.js"></script>
+
+  <script>
+    
+    
+    const auth = firebase.auth();
+    const storage = firebase.storage();
+  </script>
+
+  <script>
+    const loginBtn = document.getElementById("login-btn");
+    
+    const logoutBtn = document.getElementById("logout-btn");
+    const authStatus = document.getElementById("auth-status");
+    const blogInterface = document.getElementById("blog-interface");
+
+    loginBtn.onclick = () => {
+      const email = document.getElementById("auth-email").value;
+      const password = document.getElementById("auth-password").value;
+      auth.signInWithEmailAndPassword(email, password)
+        .then(() => authStatus.textContent = "✅ Logged in")
+        .catch(err => authStatus.textContent = "❌ " + err.message);
+    };
+
+    
+
+    logoutBtn.onclick = () => auth.signOut();
+
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        blogInterface.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        loginBtn.disabled = true;
+        authStatus.textContent = `👋 Logged in as ${user.email}`;
+      } else {
+        blogInterface.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        loginBtn.disabled = false;
+        authStatus.textContent = `🔐 Please log in`;
+      }
+    });
+  </script>
+
+  <script>
+    const selectedCategories = new Set();
+    const badges = document.querySelectorAll("#categories-container .category-badge");
+    const selectedContainer = document.getElementById("selected-categories");
+    const hiddenInput = document.getElementById("categories");
+
+    badges.forEach(badge => {
+      badge.addEventListener("click", () => {
+        const cat = badge.textContent.trim();
+        if (selectedCategories.has(cat)) {
+          selectedCategories.delete(cat);
+          badge.classList.remove("selected");
+        } else {
+          selectedCategories.add(cat);
+          badge.classList.add("selected");
+        }
+        updateSelectedCategories();
+      });
+    });
+
+    function updateSelectedCategories() {
+      selectedContainer.innerHTML = "";
+      selectedCategories.forEach(cat => {
+        const span = document.createElement("span");
+        span.className = "category-badge bg-blue-100 text-blue-800";
+        span.textContent = cat;
+        selectedContainer.appendChild(span);
+      });
+      hiddenInput.value = Array.from(selectedCategories).join(",");
+    }
+  </script>
+
+  <script>
+    function getYouTubeThumbnail(url) {
+      try {
+        const videoId = new URL(url).searchParams.get("v");
+        return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      } catch {
+        return null;
+      }
+    }
+
+    document.getElementById("blog-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      try {
+        const user = firebase.auth().currentUser;
+        if (!user) {
+          alert("Please log in");
+          return;
+        }
+
+        const title = document.getElementById("title").value.trim();
+        const content = document.getElementById("content").value.trim();
+        const imageUrl = document.getElementById("image").value.trim();
+        const youtube = document.getElementById("youtube").value.trim();
+        const tags = document.getElementById("tags").value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
+
+        const categories = document.getElementById("categories").value
+          .split(',')
+          .map(c => c.trim().normalize("NFC"))
+          .filter(Boolean);
+
+        const author = document.getElementById("author").value.trim();
+        const fileInput = document.getElementById("image-file");
+
+        if (!title || !content || !author) {
+          alert("Title, Content, and Author are required.");
+          return;
+        }
+
+        if (categories.length === 0) {
+          alert("Please select at least one category.");
+          return;
+        }
+
+        let finalImageUrl = imageUrl;
+
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const imageRef = firebase
+            .storage()
+            .ref()
+            .child(`blog-images/${Date.now()}_${file.name}`);
+
+          await imageRef.put(file);
+          finalImageUrl = await imageRef.getDownloadURL();
+        }
+
+        await db.collection("blogs").add({
+          title,
+          content,
+          imageUrl: finalImageUrl,
+          youtube,
+          tags,
+          categories,
+          author,
+          userId: user.uid,
+          userEmail: user.email,
+          date: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        alert("✅ Post published!");
+        document.getElementById("blog-form").reset();
+        selectedCategories.clear();
+        updateSelectedCategories();
+        document
+          .querySelectorAll(".category-badge.selected")
+          .forEach(el => el.classList.remove("selected"));
+
+      } catch (error) {
+        console.error("❌ Publish failed:", error);
+        alert(error.code === "permission-denied" || error.code === "storage/unauthorized" ? "Permission denied. Check that you are logged in." : "Failed to publish post. Check console.");
+      }
+    });
+  </script>
+  <script>
+    function getYouTubeThumbnail(url) {
+      try {
+        const videoId = new URL(url).searchParams.get("v");
+        return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      } catch {
+        return null;
+      }
+    }
+  </script>
+<script>
+  const addBadge = id => {
+    const box = document.getElementById("categories-container");
+    if ([...box.children].some(x => x.textContent.trim() === id)) return;
+    const badge = document.createElement("span");
+    badge.className = "category-badge";
+    badge.textContent = id;
+    badge.onclick = () => {
+      badge.classList.toggle("selected") ? selectedCategories.add(id) : selectedCategories.delete(id);
+      updateSelectedCategories();
+    };
+    box.appendChild(badge);
+  };
+  DEFAULT_CATS.forEach(c => addBadge(c.id));
+  db.collection("categories").get().then(s => s.docs.forEach(d => addBadge(d.id))).catch(console.error);
+</script>
+</body>
+
+</html>
